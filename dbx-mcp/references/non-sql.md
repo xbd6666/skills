@@ -17,8 +17,9 @@ Read only the section matching the selected connection type. The authorization, 
 
 ## Message Queues
 
+- Check that the current tool list exposes `dbx_peek_messages` for peeking at messages or `dbx_send_message` for publication. If the required tool is missing, report that the operation is unavailable through the current DBX session.
 - Use `dbx_list_tables` to discover the available topics/queue objects before selecting the user's target when it is unknown.
-- `dbx_peek_messages` supports **Kafka only**, reads without committing consumer offsets, and is not a continuous subscription. The tool may be absent when the build lacks MQ support or policy scopes it out.
+- `dbx_peek_messages` supports **Kafka only**, reads without committing consumer offsets, and is not a continuous subscription.
 - Kafka peek defaults to the latest 20 messages. `count` accepts 1-100; `start_position` is `latest`, `earliest`, or `offset`. Supply a non-negative `offset` only for offset mode; an optional non-negative `partition` narrows the read.
 - Inspect both `incomplete` (partial broker read) and `outputTruncated` (whole-message omissions under the 256 KiB output budget). Payloads include base64 plus UTF-8 previews; do not equate the preview with the complete payload or the returned sample with the entire topic.
 - Use `dbx_send_message` only for an authorized publication to the selected Kafka, RocketMQ, or RabbitMQ target. Encode the intended bytes as standard `payload_base64`; if `payload_text` is supplied, keep it consistent with those bytes. Consult the tool schema for keys, partitions, headers, and RabbitMQ exchange/routing/namespace fields.
@@ -28,7 +29,7 @@ Read only the section matching the selected connection type. The authorization, 
 
 Salesforce uses stateless REST requests. It supports SOQL reads through `dbx_execute_query` and object discovery through `dbx_list_tables`; SQL sessions, `dbx_execute_batch`, and SQL transactions are refused. Omit `database` unless DBX policy explicitly requires it.
 
-For a write to one record:
+For a write to one record, first check that the current tool list exposes `dbx_salesforce_current_user`, `dbx_salesforce_prepare_write`, and `dbx_salesforce_apply_write`. If any is missing, report that the confirmed write workflow is unavailable through the current DBX session. When all three are available, follow these steps.
 
 1. Inspect the object's fields and call `dbx_salesforce_current_user`. Show the connected identity/org and the reported `Modify All Data` flag so the user can identify the account responsible for the change.
 2. Call `dbx_salesforce_prepare_write` with `connection_id`, the object API name, and `op` (`insert`, `update`, or `delete`). Insert/update need a non-empty `fields` map without `Id`; update/delete need the separate record `id`. For insert, omit `id`; for delete, omit `fields`.

@@ -18,7 +18,7 @@ For Redis, MongoDB, message queues, or Salesforce, read the relevant section of 
 ## Connection and SQL Workflow
 
 1. **Select the connection and database**
-   - Start with `dbx_list_connections`; reuse a suitable existing connection. Names can collide across database types, so select the intended backend and retain its stable `connection_id` for subsequent calls.
+   - Discover profiles with `dbx_list_connections` or the [read-only connection catalog](#read-only-mcp-resources). Reuse a suitable connection. Names can collide across database types, so select the intended backend and retain its stable `connection_id` for subsequent calls.
    - For SQL backends with selectable databases, if the target database is not set, use `dbx_list_databases` and resolve the user's target before listing tables or executing database-specific SQL. Supply `database` and `schema` when needed; visible databases may be restricted by MCP policy. Use the backend reference for non-SQL target selection.
    - Add, duplicate, or remove connection profiles only within an authorized connection-management request. Use `dbx_duplicate_connection` when copying complete credentials, tunnel settings, and group placement is intended.
    - For `dbx_add_connection`, consult its current parameter schema and ask only for missing required fields. Port, database, username, password, SSL, and driver profile are not universally required. Use the requested name or a clear backend-specific name.
@@ -41,9 +41,22 @@ For Redis, MongoDB, message queues, or Salesforce, read the relevant section of 
    - For imports, finish source mapping and validation before opening a transaction. Choose a supported transaction path for related writes; do not promise rollback for unsupported backends or DDL.
 
 5. **Verify after writes**
-   - Inspect `isError`, returned error codes, and per-statement statuses/results; successful transport is not proof that SQL succeeded. A batch can report `isError=false` while a statement has failed, so inspect every statement before continuing or committing.
+   - Inspect `isError` and returned error codes. For batches, check the outcome using [Batch Execution](#batch-execution) before continuing or committing.
    - Re-query affected rows/counts and relevant key, parent-child, and required-field conditions. In an explicit transaction, verify before committing and independently re-read committed data afterward.
    - Report the actual outcome, affected IDs/counts, result truncation, and any unresolved uncertainty. Summarize in chat even when results were opened in DBX.
+
+## Read-Only MCP Resources
+
+When the client supports MCP Resources, discover the resources and templates exposed by the current server. They can replace the corresponding metadata tools in the connection and inspection steps above. Use the tool when the resource is unavailable to the client or its template cannot be expanded.
+
+| Resource or template | Corresponding metadata tool |
+| --- | --- |
+| `dbx://connections` | `dbx_list_connections` |
+| `dbx://connections/{connection_id}/databases` | `dbx_list_databases` |
+| `dbx://connections/{connection_id}/tables{?database,schema}` | `dbx_list_tables` |
+| `dbx://connections/{connection_id}/table-schema{?database,schema,table}` | `dbx_describe_table` |
+
+Use the selected `connection_id`, URI-encode query parameter values, and always supply `table` for the table-schema template. Resource discovery and reads follow the corresponding tool allowlist and DBX connection, group, database, and runtime scopes. Use tools for SQL execution and writes.
 
 ## Result Completeness
 
@@ -73,6 +86,7 @@ Respect transaction-specific SQL restrictions returned by the service; do not mo
 
 - Use `dbx_execute_batch` for multi-statement scripts and let its dialect-aware parser handle semicolons in strings, comments, and routine bodies; do not split scripts with a plain semicolon operation.
 - Without a surrounding transaction, statements auto-commit individually. The default is to stop at the first failing statement; earlier successful writes can remain committed. Use `continue_on_error=true` only when independent partial execution is intentionally acceptable, then inspect all statement results.
+- Inspect `isError` and the batch outcome. For per-statement results, check each entry in `structuredContent.results` for `execution_error: true`. When only text is available, check each statement for a failure status such as `Status: failed`. The outer `isError` can be false when a statement fails, and successful entries can include `error_message`.
 - For an atomic multi-statement script on a backend supporting rollbackable transactions, use `use_transaction=true`. It returns one merged outcome rather than per-statement query rows; current MySQL execution reports the affected-row summary even for `SELECT` scripts. Use separate bounded queries or an explicit session when verification rows must be inspected. A single-statement script ignores this option and executes normally.
 - `use_transaction=true` cannot be combined with `session_id` or `continue_on_error`. It is rejected for unsupported transaction backends and MySQL-family DDL scripts.
 - A batch without `session_id` does not guarantee connection-state continuity. For dependent `USE`/`SET`, temporary tables, or repeated session calls, use a pinned session and retain its connection selector. Within an explicit transaction session, use `session_id` rather than `use_transaction`.
@@ -101,8 +115,8 @@ DBX **Settings -> MCP** supplies the central policy and reloads it per request. 
 | Keep/release connection state | `dbx_open_session`, `dbx_close_session` |
 | Control a native MySQL transaction | `dbx_begin_transaction`, `dbx_commit_transaction`, `dbx_rollback_transaction` |
 | Execute Redis commands | `dbx_execute_redis_command` |
-| Read/prepare/apply Salesforce changes | `dbx_salesforce_current_user`, `dbx_salesforce_prepare_write`, `dbx_salesforce_apply_write` |
-| Peek/send queue messages | `dbx_peek_messages`, `dbx_send_message` |
+| Inspect Salesforce write identity and prepare/apply changes, when available | `dbx_salesforce_current_user`, `dbx_salesforce_prepare_write`, `dbx_salesforce_apply_write` |
+| Peek/send queue messages, when available | `dbx_peek_messages`, `dbx_send_message` |
 | Show desktop results/tables | `dbx_execute_and_show`, `dbx_open_table` |
 
 ## Common Requests
