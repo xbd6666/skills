@@ -1,0 +1,7 @@
+interface:
+  display_name: "先问清楚再做"
+  short_description: "3.0.1 · 先核对判断，主动找遗漏，分清建议和要求，等你确认再做"
+  default_prompt: "请用 $ask-first 帮我找出没想到的关键问题，每次只问一件事，整理成可以复制的完整提问，等我说“开始”后再做。"
+
+policy:
+  allow_implicit_invocation: false
