@@ -32,11 +32,11 @@
 git clone https://github.com/xbd6666/skills.git
 ```
 
-如果只用其中一个 Skill，也可以单独获取它所在的目录。
+如果只需要一个 Skill，可以单独下载它所在的目录。建议一并复制仓库根目录的 [LICENSE](./LICENSE) 文件，方便后续分发时保留版权和许可声明。
 
 ### 2. 导入到你的 AI 助手
 
-把 Skill 运行所需的文件导入或复制到 AI 助手指定的 Skills 目录。安装 `project-conventions` 时，请保留下面的目录结构。测试目录 `tests/` 留在源码仓库中，无须导入。
+把 Skill 运行所需的文件导入或复制到 AI 助手指定的 Skills 目录。安装 `project-conventions` 时，请保留下面的目录结构。
 
 ```text
 project-conventions/
@@ -60,7 +60,6 @@ project-conventions/
 - `SKILL.md` 是必需的入口文件，包含助手要遵循的指令。
 - `references/` 存放各类任务的规则，模板放在 `assets/` 中。请把这两个目录和 `SKILL.md` 一起复制，保持相对路径不变。
 - `agents/openai.yaml` 提供可选的界面元数据。核心流程写在 `SKILL.md` 中，不依赖这份配置。
-- `tests/` 只随源码提供，保存维护 Skill 时用到的行为场景、回归测试方法和验证记录。
 
 > 下面的示例用 `$skill-name` 调用 Skill。如果你的 AI 助手使用其他语法，请以它的文档为准。
 
@@ -324,8 +323,6 @@ $local-api-test
 
 流程调整参考了 [GPT‑6 技能与提示词指南](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra) 和 [GPT‑6 prompting best practices](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra#prompting-best-practices)。实际效果仍需在所用模型上验证。
 
-维护时，请按[行为场景回归说明](./project-conventions/tests/README.md)检查组合场景和源码交付是否完整，并同步更新规则、模板和回归资料。安装时只复制运行文件，测试目录 `tests/` 随源码保存。结构检查和静态推演只能提供静态证据。要验证模型的实际行为，还需要重放测试。
-
 ## local-api-test 工作方式
 
 `local-api-test` 按项目约定复用或启动本地服务，发送真实的 HTTP 请求。如果用例需要核对数据，助手会查询数据库或其他测试数据源，把查到的数据与接口响应对照。
@@ -382,10 +379,6 @@ $local-api-test
 
 本流程参考了 [GPT‑6 技能与提示词指南](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra) 和 [GPT‑6 prompting best practices](https://developers.openai.com/api/docs/guides/latest-model#prompting-best-practices)，精简了入口和按需查阅文档的步骤，合并了重复的规则。这些指南主要基于对 Astra 的观察，具体模型的表现仍需通过行为测试确认。
 
-测试夹具和运行器位于 `product-development-workflow/tests/`。文件变更检查和对话行为评审分开记录，模型行为是否达标以行为测试为准。
-
-[本次验证记录](./product-development-workflow/tests/validation-report.md)列出了所用模型、技能版本、通过的观察项，以及失败和超时情况。GPT‑6.1 的自动匹配和方案交接尚未完成最终版行为验收。GPT‑6 系列的完整适配仍待验证。
-
 阶段五至七参考了 [obra/superpowers](https://github.com/obra/superpowers) 中编写实施计划、逐项执行与评审、完成前验证的做法。为了适应不同环境并遵守本仓库的授权要求，这些流程经过了重新设计，可以独立使用。创建 worktree、新建分支、提交、推送和部署都需要相应授权。
 
 ## 目录结构
@@ -408,20 +401,16 @@ $local-api-test
 │   ├── SKILL.md
 │   ├── agents/
 │   │   └── openai.yaml
-│   ├── references/
-│   │   ├── action-boundaries.md
-│   │   ├── artifact-contracts.md
-│   │   ├── product-discovery.md
-│   │   ├── brainstorming.md
-│   │   ├── clarifying-development-requirements.md
-│   │   ├── writing-specs.md
-│   │   ├── writing-implementation-plans.md
-│   │   ├── executing-development-plans.md
-│   │   └── verification-and-acceptance.md
-│   └── tests/
-│       ├── behavior-cases.json
-│       ├── run_behavior_tests.py
-│       └── validation-report.md
+│   └── references/
+│       ├── action-boundaries.md
+│       ├── artifact-contracts.md
+│       ├── product-discovery.md
+│       ├── brainstorming.md
+│       ├── clarifying-development-requirements.md
+│       ├── writing-specs.md
+│       ├── writing-implementation-plans.md
+│       ├── executing-development-plans.md
+│       └── verification-and-acceptance.md
 └── project-conventions/
     ├── SKILL.md
     ├── agents/
@@ -431,16 +420,13 @@ $local-api-test
     │   ├── discovery.md
     │   ├── inheritance.md
     │   └── verification.md
-    ├── assets/
-    │   ├── 检查现有约定报告.template.md
-    │   ├── 制定约定方案.template.md
-    │   ├── 根级.CONVENTIONS.template.md
-    │   ├── 模块.CONVENTIONS.template.md
-    │   ├── 根级.AGENTS.template.md
-    │   └── 模块.AGENTS.template.md
-    └── tests/
-        ├── README.md
-        └── behavior-cases.json
+    └── assets/
+        ├── 检查现有约定报告.template.md
+        ├── 制定约定方案.template.md
+        ├── 根级.CONVENTIONS.template.md
+        ├── 模块.CONVENTIONS.template.md
+        ├── 根级.AGENTS.template.md
+        └── 模块.AGENTS.template.md
 ```
 
 ## 兼容性与边界
@@ -452,4 +438,8 @@ $local-api-test
 
 ## License
 
-本仓库采用 [MIT 许可证](./LICENSE)。使用、修改或再分发时，请保留版权和许可声明。
+本仓库的 Skills 和配套文档采用 MIT 许可证，**允许个人和商业使用**。你可以复制、修改、合并、发布、分发、再许可或出售副本。
+
+复制或分发本仓库内容的全部或实质性部分时，必须在副本中保留原版权声明和许可声明。分发修改版时同样适用。
+
+本仓库内容按原样提供，不附带任何明示或默示的担保。完整条款和责任限制以 [LICENSE](./LICENSE) 为准。
