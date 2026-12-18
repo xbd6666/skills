@@ -1,0 +1,4 @@
+interface:
+  display_name: "主动跟进"
+  short_description: "主动找办法、给出首选和理由，完成并验证授权内的工作，跟进未解决的问题"
+  default_prompt: "请用 $follow-through 主动想办法，给我明确的首选和理由，把已授权的工作做完并验证。"
