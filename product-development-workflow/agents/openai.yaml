@@ -1,4 +1,4 @@
 interface:
   display_name: "产品开发工作流"
-  short_description: "按需分流产品与开发任务，区分需求和实施授权，明确当前阶段与下一步"
-  default_prompt: "使用 $product-development-workflow，先只读调查并说明需求与实施授权状态，按需进入阶段，确认实施后持续完成验证，每轮结尾交代当前阶段与下一步。"
+  short_description: "按需求探索、设计或开发，沿用有效授权，以验证证据判断交付状态"
+  default_prompt: "使用 $product-development-workflow，按当前目标选择阶段，先只读核实，沿用已有决定，获准实施后完成验证并说明结果。"

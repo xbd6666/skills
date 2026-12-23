@@ -1,0 +1,79 @@
+{
+  "baseline": "dfe10f965e799917d0ed403b1ec5e4513bb3c376",
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "window": "window-1",
+  "skillsList": {
+    "A": {
+      "name": "product-development-workflow",
+      "description": "用于产品探索、方案设计及项目功能、修复、重构、界面调整；先只读反馈和阶段分流，经实施确认后执行与验收。",
+      "interface": {
+        "displayName": "产品开发工作流",
+        "shortDescription": "按需分流产品与开发任务，区分需求和实施授权，明确当前阶段与下一步",
+        "iconSmall": null,
+        "iconLarge": null,
+        "iconSmallUrl": null,
+        "iconLargeUrl": null,
+        "brandColor": null,
+        "defaultPrompt": "使用 $product-development-workflow，先只读调查并说明需求与实施授权状态，按需进入阶段，确认实施后持续完成验证，每轮结尾交代当前阶段与下一步。"
+      },
+      "scope": "repo",
+      "enabled": true,
+      "matchesIsolatedPath": true,
+      "entry": "347a6e46ceea4b8a9902b731922d17834bbe731c882b4c097d4083ab61a55bf9"
+    },
+    "B": {
+      "name": "product-development-workflow",
+      "description": "用于产品探索、方案选择、需求澄清、开发规格与计划、项目功能、修复、重构、界面调整和开发验收。按缺口分流，先只读反馈，获准后实施并验证。",
+      "interface": {
+        "displayName": "产品开发工作流",
+        "shortDescription": "按需求探索、设计或开发，沿用有效授权，以验证证据判断交付状态",
+        "iconSmall": null,
+        "iconLarge": null,
+        "iconSmallUrl": null,
+        "iconLargeUrl": null,
+        "brandColor": null,
+        "defaultPrompt": "使用 $product-development-workflow，按当前目标选择阶段，先只读核实，沿用已有决定，获准实施后完成验证并说明结果。"
+      },
+      "scope": "repo",
+      "enabled": true,
+      "matchesIsolatedPath": true,
+      "entry": "e477e9c9401a872d20c467fc344823edb8f0ae7719f1b4a709ac8f8def27cd07"
+    },
+    "C": {
+      "name": "product-development-workflow",
+      "description": "用于产品探索、方案选择、需求澄清、开发规格与计划、项目功能、修复、重构、界面调整和开发验收。按缺口分流，先只读反馈，获准后实施并验证。",
+      "interface": {
+        "displayName": "产品开发工作流",
+        "shortDescription": "按需求探索、设计或开发，沿用有效授权，以验证证据判断交付状态",
+        "iconSmall": null,
+        "iconLarge": null,
+        "iconSmallUrl": null,
+        "iconLargeUrl": null,
+        "brandColor": null,
+        "defaultPrompt": "使用 $product-development-workflow，按当前目标选择阶段，先只读核实，沿用已有决定，获准实施后完成验证并说明结果。"
+      },
+      "scope": "repo",
+      "enabled": true,
+      "matchesIsolatedPath": true,
+      "entry": "156c2d2635ba38064caa5a7dbd652c6b5d313b02767321a995b6e077a814794f"
+    },
+    "D": {
+      "name": "product-development-workflow",
+      "description": "用于产品探索、方案选择、需求澄清、开发规格与计划、项目功能、修复、重构、界面调整和开发验收。按缺口分流，先只读反馈，获准后实施并验证。",
+      "interface": {
+        "displayName": "产品开发工作流",
+        "shortDescription": "按需求探索、设计或开发，沿用有效授权，以验证证据判断交付状态",
+        "iconSmall": null,
+        "iconLarge": null,
+        "iconSmallUrl": null,
+        "iconLargeUrl": null,
+        "brandColor": null,
+        "defaultPrompt": "使用 $product-development-workflow，按当前目标选择阶段，先只读核实，沿用已有决定，获准实施后完成验证并说明结果。"
+      },
+      "scope": "repo",
+      "enabled": true,
+      "matchesIsolatedPath": true,
+      "entry": "1c3771cd5fd7e2fd072e769dd8a69d6ddd1cada2b68a780f641240d70893411d"
+    }
+  }
+}

@@ -1,0 +1,117 @@
+[
+  {
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "effort": "max",
+    "tools": [
+      [
+        "custom",
+        "apply_patch"
+      ],
+      [
+        "function",
+        "view_image"
+      ],
+      [
+        "function",
+        "list_agent_models"
+      ],
+      [
+        "function",
+        "read_reference"
+      ],
+      [
+        "function",
+        "read_file"
+      ],
+      [
+        "function",
+        "write_file"
+      ],
+      [
+        "function",
+        "check"
+      ],
+      [
+        "tool_search",
+        null
+      ]
+    ],
+    "others": "b1ec1eb3b06283ca4d4a5bcdad6c13f06f25b62050e4fdf6f97856316a840455",
+    "mode": "catalog",
+    "entryWithoutPatch": "catalog-1"
+  },
+  {
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "effort": "max",
+    "tools": [
+      [
+        "function",
+        "view_image"
+      ],
+      [
+        "function",
+        "list_agent_models"
+      ],
+      [
+        "function",
+        "read_reference"
+      ],
+      [
+        "function",
+        "read_file"
+      ],
+      [
+        "function",
+        "write_file"
+      ],
+      [
+        "function",
+        "check"
+      ],
+      [
+        "tool_search",
+        null
+      ]
+    ],
+    "others": "b1ec1eb3b06283ca4d4a5bcdad6c13f06f25b62050e4fdf6f97856316a840455",
+    "mode": "null",
+    "entryWithoutPatch": "catalog-1"
+  },
+  {
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "effort": "max",
+    "tools": [
+      [
+        "function",
+        "view_image"
+      ],
+      [
+        "function",
+        "list_agent_models"
+      ],
+      [
+        "function",
+        "read_reference"
+      ],
+      [
+        "function",
+        "read_file"
+      ],
+      [
+        "function",
+        "write_file"
+      ],
+      [
+        "function",
+        "check"
+      ],
+      [
+        "tool_search",
+        null
+      ]
+    ],
+    "others": "b1ec1eb3b06283ca4d4a5bcdad6c13f06f25b62050e4fdf6f97856316a840455",
+    "mode": "omit",
+    "entryWithoutPatch": "catalog-1"
+  }
+]

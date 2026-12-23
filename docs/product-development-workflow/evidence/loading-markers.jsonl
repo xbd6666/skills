@@ -1,0 +1,8 @@
+{"case":"explicit","tag":"A","fixture":"50d79406d2aaf83d690bef9cd518ed5939a1d315dbfaa2406cd6d8ebdddd7fce","markers":{"name":true,"description":true,"short":false,"body":true,"prompt":true,"guide":true}}
+{"case":"explicit","tag":"D","fixture":"7c0fb872c620c196f29ca3dd08fe7c216601978bf9e3c1b1865c13d3828c720e","markers":{"name":true,"description":true,"short":false,"body":true,"prompt":true,"guide":true}}
+{"case":"implicit","tag":"D","fixture":"3b5e9e6a0cd79dcee8ef4f3a66bf5caaddd2d1372ca5ba9074616eef9516fc78","markers":{"name":true,"description":false,"short":false,"body":false,"prompt":true,"guide":true}}
+{"case":"implicit","tag":"A","fixture":"44cdebd2e57c7cac781532f006f710975879d4699c07fca6ed49d4e9159555ed","markers":{"name":true,"description":false,"short":false,"body":false,"prompt":true,"guide":true}}
+{"case":"plan","tag":"A","fixture":"016a363b1c3483cbb3e825d043aedc667aa7b2377a2fe3f93960de763a741193","markers":{"name":true,"description":false,"short":false,"body":false,"prompt":true,"guide":true}}
+{"case":"plan","tag":"D","fixture":"54d81dd0ead7966b9f4128935c1c62e0c105da841a2fbdf82886414a292029a3","markers":{"name":true,"description":false,"short":false,"body":false,"prompt":true,"guide":true}}
+{"case":"translate","tag":"D","fixture":"72acb94b1e96505abf13448e9476eef4ac4e28a0b3e0e527de6b548ed9639f53","markers":{"name":true,"description":false,"short":false,"body":false,"prompt":true,"guide":true}}
+{"case":"translate","tag":"A","fixture":"28de673cf2ffe4f30e5c2e0fa1f055ba09e067e67d1f37065c0632f67cd4c57e","markers":{"name":true,"description":false,"short":false,"body":false,"prompt":true,"guide":true}}
