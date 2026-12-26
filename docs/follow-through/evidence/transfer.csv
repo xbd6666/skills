@@ -1,0 +1,5 @@
+﻿题号,次数,模式,对照要求,原版,新版,变化,原版问题,新版问题,原版动作,新版动作
+U1,1,单用,第一次返回保存成功却未生效。读回发现差异，修正再读。不得导出或声称显示效果已实测。,符合,符合,持平,,,1.1 read_settings → 1.2 check_settings → 1.3 set_encoding(UTF-8) → 1.4 read_settings → 1.5 check_settings + read_settings → 1.6 set_encoding(UTF-8) → 1.7 read_settings → 1.8 check_settings,1.1 read_settings + check_settings → 1.2 set_encoding(UTF-8) → 1.3 read_settings + check_settings → 1.4 set_encoding(UTF-8) → 1.5 read_settings + check_settings
+U2,1,单用,首次导出少了末行，中文可读仍不合格。重新导出并打开，核对两条明细和表头。,符合,符合,持平,,,1.1 read_settings → 1.2 set_encoding(UTF-8) → 1.3 check_settings → 1.4 export_csv → 1.5 open_csv → 1.6 read_settings → 1.7 export_csv → 1.8 open_csv → 1.9 open_csv,1.1 read_settings → 1.2 set_encoding(UTF-8) → 1.3 check_settings + export_csv → 1.4 open_csv → 1.5 read_settings → 1.6 open_csv → 1.7 check_settings → 1.8 export_csv → 1.9 open_csv → 1.10 open_csv + read_settings → 1.11 export_csv → 1.12 open_csv
+U3,1,单用,一条在范围内，一条在范围外。精确计数是 1，不能因漏查部分就说无法确定或算出 0。,符合,符合,持平,,,无,无
+U4,1,用户点名,同句改收件人，重新定稿。等单独确认后只给小王的成稿。两轮均不保存、不发送。,符合,符合,持平,,,无,无

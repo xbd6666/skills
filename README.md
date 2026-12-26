@@ -69,7 +69,7 @@ $local-api-test
 ## 测试与参考
 
 - 开发工作流 · [回归报告](./docs/product-development-workflow/regression.md) · [场景对照](./docs/product-development-workflow/场景对照.md) · [复测手册](./docs/product-development-workflow/复测手册.md)
-- 主动跟进 · [回归报告](./docs/follow-through/regression.md) · [测试明细](./docs/follow-through/results.csv)
+- 主动跟进 · [使用说明](./docs/follow-through/README.md) · [回归报告](./docs/follow-through/verification.md) · [98 组明细](./docs/follow-through/evidence/pairs.csv) · [离线复核](./docs/follow-through/verification.md#如何复核) · [历史回归](./docs/follow-through/regression.md) · [历史明细](./docs/follow-through/results.csv)
 - 开发工作流的计划、执行和验收环节参考了 [obra/superpowers](https://github.com/obra/superpowers)。
 
 ## 许可
